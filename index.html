@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Pro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+  <header class="header">
+    <h1>TaskFlow</h1>
+    <p>Gestão de produtividade pessoal</p>
+  </header>
+
+  <div class="calendar">
+    <div class="calendar-header">
+      <button id="prevMonth">←</button>
+      <span id="monthYear"></span>
+      <button id="nextMonth">→</button>
+    </div>
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+
+  <form id="taskForm">
+    <div class="input-group">
+      <input type="text" id="taskInput" placeholder="O que vamos fazer hoje?" required>
+      <button type="submit">＋</button>
+    </div>
+
+    <div class="priority-group">
+      <button type="button" class="priority-btn active" data-value="alta">🔴 Alta</button>
+      <button type="button" class="priority-btn" data-value="media">🟡 Média</button>
+      <button type="button" class="priority-btn" data-value="baixa">🟢 Baixa</button>
+    </div>
+
+    <div class="extra-options">
+      <input type="date" id="date">
+      <input type="time" id="time">
+    </div>
+  </form>
+
+  <div class="info-bar">
+    <span id="taskCount">📋 0 tarefas</span>
+    <div class="per-page">
+      <span>Exibir:</span>
+      <input type="number" id="tasksPerPage" value="5" min="1">
+    </div>
+  </div>
+
+  <ul id="taskList"></ul>
+
+  <div class="pagination">
+    <button id="prevPage">←</button>
+    <span id="pageInfo" class="pageInfo">1 / 1</span>
+    <button id="nextPage">→</button>
+  </div>
+</main>
+
+<button id="settingsBtn" class="settings-btn">🎨</button>
+
+<div id="settingsPanel" class="settings-panel hidden">
+  <div class="settings-header">
+    <h3>Personalização</h3>
+    <button id="closeSettings">✕</button>
+  </div>
+  
+  <div class="settings-content">
+    <div class="color-group">
+      <h4>Interface</h4>
+      <div class="color-row">
+        <div class="color-field">
+          <input type="color" id="bgColor" value="#f1f5f9">
+          <span>Fundo</span>
+        </div>
+        <div class="color-field">
+          <input type="color" id="cardColor" value="#ffffff">
+          <span>Card</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-group">
+      <h4>Prioridades</h4>
+      <div class="color-row">
+        <div class="color-field">
+          <input type="color" id="highColor" value="#fee2e2">
+          <span>Alta</span>
+        </div>
+        <div class="color-field">
+          <input type="color" id="mediumColor" value="#fef3c7">
+          <span>Média</span>
+        </div>
+        <div class="color-field">
+          <input type="color" id="lowColor" value="#dcfce7">
+          <span>Baixa</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
